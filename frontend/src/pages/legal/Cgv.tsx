@@ -352,8 +352,11 @@ const sections = [
     content: (
       <>
         <p>Toute réclamation est <strong>d'abord adressée par écrit à contact@jesstech.fr</strong>. Jess Tech s'engage à y répondre et à rechercher une solution amiable.</p>
+        {/* À décommenter après l'adhésion à la SMP (30 € TTC pour 3 ans), avant le premier devis à un particulier.
+            Penser aussi à ajouter le médiateur dans les mentions légales.
         <p><strong>Client particulier :</strong> en cas d'échec de cette démarche, le client peut <strong>recourir gratuitement au médiateur de la consommation</strong> dont relève Jess Tech, <strong>dans un délai d'un an à compter de sa réclamation écrite</strong> :</p>
-        <p>• [À compléter : nom du médiateur]<br/>• [À compléter : adresse postale]<br/>• [À compléter : site internet où déposer sa demande]</p>
+        <p>• <strong>Médiateur :</strong> La Médiation Professionnelle – Médiateur de la consommation (SMP)<br/>• <strong>Adresse :</strong> 5 rue Salvaing, 12000 Rodez<br/>• <strong>Site internet :</strong> www.mediateur-consommation-smp.fr (demande en ligne : rubrique « Demander une médiation »)</p>
+        */}
       </>
     ),
   },
