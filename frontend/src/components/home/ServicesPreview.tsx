@@ -1,6 +1,5 @@
 import { Check, LifeBuoy, Monitor, PenTool, Wrench, type LucideIcon } from "lucide-react";
 import { Link } from "react-router";
-import AnimatedCardBorder from "../decorations/AnimatedCardBorder";
 import { prixSites } from "../../data/tarifs";
 
 type Service = {
@@ -111,7 +110,9 @@ export default function ServicesPreview() {
               <article
                 key={title}
                 className={`
-                  ${featured ? "card-glow-gold" : "card-glow"}
+                  
+                  fx-neon
+                  ${featured ? "is-featured" : ""}
                   service-card-bg
                   group
                   relative
@@ -120,8 +121,8 @@ export default function ServicesPreview() {
                   rounded-2xl
                   ${gridClass}
                 `}
-              >
-                <AnimatedCardBorder />
+                >
+                {/* <AnimatedCardBorder /> supprimé : remplacé par .fx-neon */}
 
                 {/* Dessin : toujours calé en bas à droite */}
                 <img

@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import { internalProjects } from "../../data/internalProjects";
-import AnimatedCardBorder from "../decorations/AnimatedCardBorder";
 
 export default function ProjectsPreview() {
   const previewProjects = internalProjects.slice(0, 3);
@@ -22,7 +21,7 @@ export default function ProjectsPreview() {
             </h2>
 
             <p>
-              Outils internes, expérimentations et développements qui illustrent
+              N'hésitez pas à passer un coup d'oeil sur mes outils internes, expérimentations et développements qui montrent
               mon travail quotidien de développeuse.
             </p>
 
@@ -41,13 +40,13 @@ export default function ProjectsPreview() {
   key={project.id}
   to={`/dans-les-coulisses?project=${project.id}`}
   className="card-dark
-    card-glow
+    fx-neon
     group
     relative
     block
     overflow-hidden
     !p-0">
-      <AnimatedCardBorder />
+  
   <div className="grid md:grid-cols-[67%_33%]">
     
     {/* =========================

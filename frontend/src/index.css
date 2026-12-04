@@ -690,47 +690,176 @@
 /* ----------------------------------------------------------
    5.4 Effets de cartes [hors layer]
 ---------------------------------------------------------- */
- 
-/* ---------- Halo bleu autour des cartes ---------- */
- 
+
+/* ---------- Bordure néon tournante (cartes Services) ---------- */
+
+/* ---------- Bordure néon tournante + élévation ----------
+   .fx-neon      → toutes les cartes : élévation + néon au survol
+   .is-featured  → cartes prioritaires : néon en continu, dès le départ */
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.fx-neon {
+  --neon-width: 3px; /* épaisseur du néon */
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+
+/* Le trait néon (bleu + or) */
+.fx-neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20; /* au-dessus des dessins et du contenu */
+  padding: var(--neon-width);
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--spin),
+    transparent 0 40%,
+    #2E7BFF 62%,
+    #5ea0ff 72%,
+    #E9C46A 84%,
+    transparent
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: fx-spin 2.4s linear infinite paused;
+  pointer-events: none;
+}
+
+/* ---------- Toutes les cartes : au survol ---------- */
+
+.fx-neon:hover,
+.fx-neon:focus-within {
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 6px rgba(13, 178, 255, 0.35),
+    0 0 14px rgba(17, 92, 252, 0.22),
+    0 18px 40px -12px rgba(59, 130, 246, 0.55);
+}
+
+.fx-neon:hover::before,
+.fx-neon:focus-within::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* ---------- Cartes prioritaires : néon permanent ---------- */
+
+.fx-neon.is-featured {
+  --neon-width: 4px; /* un peu plus épais */
+}
+
+.fx-neon.is-featured::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* Au survol : on garde le halo doré + l'ombre d'élévation */
+.fx-neon.is-featured:hover,
+.fx-neon.is-featured:focus-within {
+  box-shadow:
+    0 0 0 1px rgba(255, 230, 168, 0.35),
+    0 0 10px rgba(233, 196, 106, 0.6),
+    0 0 24px rgba(212, 162, 76, 0.4),
+    0 18px 40px -12px rgba(59, 130, 246, 0.55);
+}
+
+@keyframes fx-spin {
+  to { --spin: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-neon,
+  .fx-neon::before {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fx-neon:hover,
+  .fx-neon:focus-within {
+    transform: none;
+  }
+
+  .fx-neon:hover::before,
+  .fx-neon:focus-within::before {
+    opacity: 1;
+  }
+
+
+  .fx-neon:hover::before { opacity: 1; }
+
+  .fx-neon.is-featured:hover,
+  .fx-neon.is-featured:focus-within { transform: none; }
+}
+
+/* ---------- Halo bleu fixe autour des cartes ---------- */
+
 .card-glow {
   border: 1px solid rgba(8, 131, 212, 0.45);
- 
+
   box-shadow:
     0 0 6px rgba(13, 178, 255, 0.35),
     0 0 14px rgba(17, 92, 252, 0.22);
 }
- 
-/* ---------- Bordure lumineuse animée (SVG) ---------- */
- 
+
+/* ---------- Variante dorée fixe (carte mise en avant) ---------- */
+
+/* Bordure + halo extérieur */
+.card-glow-gold {
+  position: relative;
+  border: 3px solid #E9C46A;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 230, 168, 0.35),
+    0 0 10px rgba(233, 196, 106, 0.6),
+    0 0 24px rgba(212, 162, 76, 0.4),
+    0 0 48px rgba(192, 138, 48, 0.2);
+}
+
+/* Halo intérieur (au-dessus de l'image, sous le texte) */
+.card-glow-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  pointer-events: none;
+
+  box-shadow:
+    inset 0 0 10px rgba(233, 196, 106, 0.65),
+    inset 0 0 28px rgba(212, 162, 76, 0.52);
+}
+
+/* ---------- Bordure animée au survol (SVG) ----------
+   Utilisée par AnimatedCardBorder, encore présent
+   sur les cartes de la page Dans les coulisses. */
+
 .card-animated-stroke {
   fill: none;
   stroke: #0883d4;
   stroke-width: 2;
- 
+
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   stroke-linecap: round;
- 
+
   filter:
     drop-shadow(0 0 4px rgba(13, 178, 255, 0.8))
     drop-shadow(0 0 8px rgba(17, 92, 252, 0.5));
- 
+
   transition: stroke-dashoffset 1s ease;
 }
- 
+
 .group:hover .card-animated-stroke {
   stroke-dashoffset: 0;
-}
-
-/* ---------- Variante dorée (carte mise en avant) ---------- */
-
-.card-glow-gold {
-  border: 1px solid rgba(233, 196, 106, 0.6);
-
-  box-shadow:
-    0 0 6px rgba(233, 196, 106, 0.4),
-    0 0 16px rgba(212, 162, 76, 0.25);
 }
 
 .card-glow-gold .card-animated-stroke {
@@ -741,16 +870,12 @@
     drop-shadow(0 0 8px rgba(192, 138, 48, 0.5));
 }
 
-/* ---------- Variante dorée (carte mise en avant) ---------- */
+/* ---------- Fond des cartes de services ---------- */
 
-/* Bordure + halo extérieur */
-.card-glow-gold {
-  border: 1px solid rgba(233, 196, 106, 0.75);
-
-  box-shadow:
-    0 0 8px rgba(233, 196, 106, 0.45),
-    0 0 22px rgba(212, 162, 76, 0.3),
-    0 0 40px rgba(192, 138, 48, 0.15);
+.service-card-bg {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(13, 91, 255, 0.22), transparent 55%),
+    linear-gradient(160deg, #0b1430 0%, #020817c7 100%);
 }
 
 /* ---------- Reflet miroir sur le badge Offre fondateur ---------- */
@@ -787,45 +912,10 @@
   to   { left: 130%; }
 }
 
-/* Respect des personnes qui désactivent les animations */
 @media (prefers-reduced-motion: reduce) {
   .group:hover .badge-fondateur::after {
     animation: none;
   }
-}
-
-/* ---------- Fond des cartes de services ---------- */
-
-.service-card-bg {
-  background:
-    radial-gradient(circle at 85% 20%, rgba(13, 91, 255, 0.22), transparent 55%),
-    linear-gradient(160deg, #0b1430 0%, #020817 100%);
-}
-
-/* Bordure + halo extérieur */
-.card-glow-gold {
-  position: relative;
-  border: 3px solid #E9C46A;
-
-  box-shadow:
-    0 0 0 1px rgba(255, 230, 168, 0.35),
-    0 0 10px rgba(233, 196, 106, 0.6),
-    0 0 24px rgba(212, 162, 76, 0.4),
-    0 0 48px rgba(192, 138, 48, 0.2);
-}
-
-/* Halo intérieur (au-dessus de l'image, sous le texte) */
-.card-glow-gold::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  border-radius: inherit;
-  pointer-events: none;
-
-  box-shadow:
-    inset 0 0 10px rgba(233, 196, 106, 0.65),
-    inset 0 0 28px rgba(212, 162, 76, 0.52);
 }
  
 /* ----------------------------------------------------------

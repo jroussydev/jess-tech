@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { Link } from "react-router";
-import AnimatedCardBorder from "../decorations/AnimatedCardBorder";
 
 const features = [
   "Design soigné",
@@ -44,7 +43,7 @@ export default function PortfolioPreview() {
           {/* Aperçu d'une réalisation */}
           <div
             className="
-              card-glow
+              fx-neon
               group
               relative
               overflow-hidden
@@ -53,7 +52,7 @@ export default function PortfolioPreview() {
               text-white
             "
           >
-            <AnimatedCardBorder />
+
 
             <div className="grid items-center gap-6 p-5 sm:p-6 xl:grid-cols-[0.9fr_1.1fr] xl:gap-8 xl:p-7">
               
@@ -97,8 +96,8 @@ export default function PortfolioPreview() {
                   "
                 >
                   <img
-                    src="/portfolio/dupont-plomberie/dupont-plomberie-hero.webp"
-                    alt="Aperçu du site vitrine Dupont Plomberie"
+                    src="/portfolio/nuance-coiffure/Hero.webp"
+                    alt="Aperçu du site vitrine Nuance Coiffure"
                     className="
                       absolute
                       left-1/2
