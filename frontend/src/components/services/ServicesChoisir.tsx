@@ -9,13 +9,13 @@ import {
 } from "lucide-react";
 
 import { Link } from "react-router";
-import AnimatedCardBorder from "../decorations/AnimatedCardBorder";
+
 
 type Besoin = {
   title: string;
   description: string;
   service: string;
-  image: string;
+
   link: string;
   icon: LucideIcon;
 };
@@ -26,7 +26,7 @@ const besoins: Besoin[] = [
     description:
       "Créer un site clair et professionnel pour présenter mon activité et être visible en ligne.",
     service: "Création de site internet",
-    image: "/services/creation-de-site.png",
+
     link: "/services/creation-site-internet",
     icon: Monitor,
   },
@@ -35,7 +35,7 @@ const besoins: Besoin[] = [
     description:
       "Moderniser son apparence, améliorer sa structure ou l’adapter aux usages actuels.",
     service: "Refonte de site internet",
-    image: "/services/refonte-de-site.png",
+  
     link: "/services/refonte-site",
     icon: RefreshCw,
   },
@@ -44,7 +44,7 @@ const besoins: Besoin[] = [
     description:
       "Développer une application, un espace utilisateur ou un outil adapté à mon projet.",
     service: "Développement web sur mesure",
-    image: "/services/developpement-sur-mesure.png",
+
     link: "/services/developpement-sur-mesure",
     icon: CodeXml,
   },
@@ -53,7 +53,7 @@ const besoins: Besoin[] = [
     description:
       "Assurer les mises à jour, les sauvegardes, les corrections et son bon fonctionnement.",
     service: "Maintenance de site web",
-    image: "/services/maintenance-de-site.png",
+
     link: "/services/maintenance-site-web",
     icon: Wrench,
   },
@@ -62,7 +62,7 @@ const besoins: Besoin[] = [
     description:
       "Identifier l’origine d’un dysfonctionnement avant de choisir la solution adaptée.",
     service: "Diagnostic technique",
-    image: "/services/diagnostic-technique.png",
+
     link: "/services/diagnostic-technique",
     icon: Activity,
   },
@@ -71,7 +71,7 @@ const besoins: Besoin[] = [
     description:
       "Être aidé pour comprendre, configurer ou débloquer un outil lié à mon activité.",
     service: "Assistance technique",
-    image: "/services/assistance-technique.png",
+
     link: "/services/assistance-technique",
     icon: LifeBuoy,
   },
@@ -112,134 +112,55 @@ export default function ServicesChoisir() {
               title,
               description,
               service,
-              image,
               link,
               icon: Icon,
             }) => (
-              <Link
+<Link
   key={service}
   to={link}
   className="
-    card-glow
+    fx-neon
+    service-card-bg
+    svc-card
     group
     relative
-    block
-    h-[230px]
     min-w-0
     overflow-hidden
     rounded-2xl
-    md:h-[250px]
-    lg:h-[260px]
   "
 >
-                <AnimatedCardBorder />
+  {/* En-tête : icône à gauche, nom du service à droite */}
+  <div className="svc-head">
+    <div className="svc-icon">
+      <Icon className="h-6 w-6" aria-hidden="true" />
+    </div>
 
-                {/* Image de fond */}
-                <img
-                  src={image}
-                  alt=""
-                  aria-hidden="true"
-                  className="
-                    absolute
-                    inset-0
-                    h-full
-                    w-full
-                    object-cover
-                    transition-transform
-                    duration-500
-                    group-hover:scale-110
-                  "
-                />
+    <span className="svc-tag">{title}</span>
+  </div>
 
-                {/* Fondu sombre */}
-                <div
-                  className="
-                    pointer-events-none
-                    absolute
-                    inset-0
-                    bg-gradient-to-b
-                    from-[#020817]/20
-                    via-[#020817]/55
-                    to-[#020817]
-                  "
-                  aria-hidden="true"
-                />
+  {/* Bloc principal, poussé en bas */}
+  <div className="svc-main">
+    <h3 className="!m-0 text-slate-200">{service}</h3>
 
-                {/* Contenu */}
-                <div className="absolute inset-0 z-10 p-4 lg:p-5">
-                  {/* Nom de la prestation en haut */}
-                  <span
-                    className="
-                      block
-                      rounded-full
-                      bg-sky-600/60
-                      backdrop-blur-sm
-                      px-3
-                      py-1
-                      text-lg
-                      font-semibold
-                      text-slate-200
-                    "
-                  >
-                    {service}
-                  </span>
+    {/* Description repliée, dépliée au survol */}
+    <div className="svc-more">
+      <div>
+        <p className="!mt-3 text-slate-300">{description}</p>
+      </div>
+    </div>
 
-                  {/* Bloc ancré en bas */}
-                  <div
-                    className="
-                      absolute
-                      bottom-3
-                      left-4
-                      right-4
-                      lg:left-5
-                      lg:right-5
-                    "
-                  >
-                    {/* Icône + titre */}
-                    <div className="flex items-start gap-3">
-                      <Icon
-                        className="
-                          mt-1
-                          h-7
-                          w-7
-                          shrink-0
-                          text-sky-500
-                          transition-transform
-                          duration-300
-                          group-hover:scale-110
-                        "
-                        aria-hidden="true"
-                      />
-
-                      <h3 className="text-slate-200">
-                        {title}
-                      </h3>
-                    </div>
-
-                    {/* Description + flèche */}
-                    <div className="mt-2 flex items-end gap-3">
-                      <p className="min-w-0 flex-1 text-slate-300">
-                        {description}
-                      </p>
-
-                      <img
-                        src="/decorations/fleche.png"
-                        alt=""
-                        aria-hidden="true"
-                        className="
-                          h-9
-                          w-20
-                          shrink-0
-                          object-contain
-                          transition-transform
-                          duration-300
-                          group-hover:translate-x-2
-                        "
-                      />
-                    </div>
-                  </div>
-                </div>
-              </Link>
+    {/* Appel à l'action */}
+    <div className="svc-cta">
+      <span className="svc-cta-label">Découvrir</span>
+      <img
+        src="/decorations/fleche.png"
+        alt=""
+        aria-hidden="true"
+        className="h-9 w-20 shrink-0 object-contain"
+      />
+    </div>
+  </div>
+</Link>
             ),
           )}
         </div>
