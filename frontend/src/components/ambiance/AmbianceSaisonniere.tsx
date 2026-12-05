@@ -1,30 +1,20 @@
-// AmbianceSaisonniere.tsx : effets sur tout le site selon la période
+// AmbianceSaisonniere.tsx : la traînée d'étincelles du curseur, toute l'année, sur tout le site
+// (les effets du calendrier, eux, sont dans les heros : voir AmbianceHero.tsx)
 // Placé une seule fois dans root.tsx.
 import ClientOnly from "../ClientOnly";
 import Ambiance from "./Ambiance";
-import { saisonActuelle } from "./saison";
+import { useCurseurActif } from "./saison";
 
-function Effets() {
-  const saison = saisonActuelle();
-
-  // Novembre-décembre : lucioles
-  const lucioles = saison === "hiver";
-  // Novembre à fin janvier : traînée d'étincelles derrière le curseur
-  const curseur = saison === "hiver" || saison === "nouvel-an";
-
-  return (
-    <>
-      {lucioles && <Ambiance effet="lucioles" />}
-      {curseur && <Ambiance effet="curseur" />}
-    </>
-  );
+function Curseur() {
+  if (!useCurseurActif()) return null;
+  return <Ambiance effet="curseur" />;
 }
 
 export default function AmbianceSaisonniere() {
-  // La date n'est connue que dans le navigateur (pas au prerendering)
+  // Le choix « couper les effets » n'est connu que dans le navigateur (pas au prerendering)
   return (
     <ClientOnly>
-      <Effets />
+      <Curseur />
     </ClientOnly>
   );
 }

@@ -58,7 +58,7 @@ export default function Root() {
       <Header />
       <Outlet />
       <Footer />
-      {/* Effets saisonniers (lucioles en novembre-décembre) */}
+      {/* Traînée d'étincelles du curseur (toute l'année) */}
       <AmbianceSaisonniere />
     </div>
   )

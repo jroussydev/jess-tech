@@ -1,6 +1,7 @@
 import { Headset, MessageCircle, Shield } from "lucide-react";
 import { Link } from "react-router";
 import VagueHero from "../decorations/VagueHero";
+import BulleSaison from "../ambiance/BulleSaison";
 
 const qualities = [
   {
@@ -47,6 +48,9 @@ export default function Hero() {
     />
   </div>
 </div>
+
+      {/* Bulle d'accueil saisonnière (lucioles, feu d'artifice…) */}
+      <BulleSaison />
 
       <div className="hero__container">
         <div className="hero__layout">

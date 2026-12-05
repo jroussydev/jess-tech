@@ -5,10 +5,10 @@
    Pour une vague propre à une page, il suffira d'écrire :
    <VagueHero src="/decorations/vagues/ma-nouvelle-vague.webp" />
 
-   En janvier, ajoute aussi le feu d'artifice dans le hero (FeuxHero).
+   Ajoute aussi l'effet de hero du calendrier (feu d'artifice en janvier).
    ========================================================= */
 
-import FeuxHero from "../ambiance/FeuxHero";
+import AmbianceHero from "../ambiance/AmbianceHero";
 
 type VagueHeroProps = {
   src?: string;
@@ -21,7 +21,7 @@ export default function VagueHero({
 }: VagueHeroProps) {
   return (
     <>
-      <FeuxHero />
+      <AmbianceHero />
       <img
         src={src}
         alt=""
