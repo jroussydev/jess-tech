@@ -10,6 +10,7 @@ import "@fontsource-variable/orbitron/wght.css"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import BarreOffreFondateur from "./components/BarreOffreFondateur"
+import AmbianceSaisonniere from "./components/ambiance/AmbianceSaisonniere"
 
 export function meta() {
   return [
@@ -57,6 +58,8 @@ export default function Root() {
       <Header />
       <Outlet />
       <Footer />
+      {/* Effets saisonniers (lucioles en novembre-décembre) */}
+      <AmbianceSaisonniere />
     </div>
   )
 }
