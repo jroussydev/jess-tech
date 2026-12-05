@@ -236,6 +236,133 @@
     bg-clip-text
     text-transparent;
 }
+
+/* ---------- Texte métal animé (liens dans les paragraphes) [hors layer] ----------
+   .fx-metal          → or et bleu qui circulent
+   .fx-metal.is-gold  → tout or (liens vers contact, devis, offre fondateur)
+   Variante automatique plus foncée dans les sections claires. */
+
+.fx-metal {
+  color: transparent;
+  background:
+    /* calque 1 : reflet fixe, haut clair, bas sombre (effet chrome) */
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0 46%, rgba(0, 0, 0, 0.14) 54% 100%),
+    /* calque 2 : métal bleu dominant, avec un éclat d'or qui circule */
+    linear-gradient(90deg,
+      #2a55b8 0%, #3b6fd6 12%, #6fa3ff 24%, #f0f5ff 30%, #3b82f6 38%,
+      #2a55b8 50%, #3b6fd6 60%, #6fa3ff 68%,
+      #d4a843 78%, #fff8dc 83%, #b8902f 88%,
+      #3b6fd6 94%, #2a55b8 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  animation: fx-metal 6s linear infinite;
+  font-size: 1.1em;
+  text-decoration: none;
+}
+
+.fx-metal:hover,
+.fx-metal:focus-visible {
+  text-decoration-color: #E9C46A;
+}
+
+/* Variante tout or */
+.fx-metal.is-gold {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0 46%, rgba(0, 0, 0, 0.14) 54% 100%),
+    linear-gradient(90deg,
+      #a8822c 0%, #e2bd5c 14%, #fff8dc 22%, #d4a843 30%, #a8822c 45%,
+      #d9b250 60%, #fdf0c4 68%, #d4a843 76%, #a8822c 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Sections claires : teintes plus foncées pour rester lisible ---------- */
+
+.section-light .fx-metal {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 46%, rgba(0, 0, 0, 0.12) 54% 100%),
+    linear-gradient(90deg,
+      #1d4fb8 0%, #0D5BFF 14%, #2E7BFF 26%, #1d4fb8 40%,
+      #0D5BFF 54%, #2E7BFF 64%,
+      #b8902f 76%, #d4a843 82%, #8a6a1f 88%,
+      #2E7BFF 94%, #1d4fb8 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+  text-decoration-color: rgba(138, 106, 31, 0.6);
+}
+
+.section-light .fx-metal.is-gold {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 46%, rgba(0, 0, 0, 0.12) 54% 100%),
+    linear-gradient(90deg,
+      #7a5c18 0%, #a8822c 15%, #c99a3a 30%, #7a5c18 45%,
+      #a8822c 60%, #c99a3a 75%, #7a5c18 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.section-light .fx-metal:hover,
+.section-light .fx-metal:focus-visible {
+  text-decoration-color: #8a6a1f;
+}
+
+/* ---------- Carte sombre dans une section claire ----------
+   Ajouter .surface-dark sur la carte : le texte métal reprend
+   les teintes d'origine, prévues pour les fonds sombres. */
+
+.section-light .surface-dark .fx-metal {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0 46%, rgba(0, 0, 0, 0.14) 54% 100%),
+    linear-gradient(90deg,
+      #2a55b8 0%, #3b6fd6 12%, #6fa3ff 24%, #f0f5ff 30%, #3b82f6 38%,
+      #2a55b8 50%, #3b6fd6 60%, #6fa3ff 68%,
+      #d4a843 78%, #fff8dc 83%, #b8902f 88%,
+      #3b6fd6 94%, #2a55b8 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+
+.section-light .surface-dark .fx-metal.is-gold {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0 46%, rgba(0, 0, 0, 0.14) 54% 100%),
+    linear-gradient(90deg,
+      #a8822c 0%, #e2bd5c 14%, #fff8dc 22%, #d4a843 30%, #a8822c 45%,
+      #d9b250 60%, #fdf0c4 68%, #d4a843 76%, #a8822c 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Icônes métal (SVG) ----------
+   background-clip: text ne fonctionne pas sur les icônes SVG :
+   on remplit leur trait (Lucide) ou leur forme (react-icons)
+   avec les dégradés animés définis dans <MetalGradients />. */
+
+.fx-metal-icon {
+  stroke: url(#fx-metal-stroke);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.fx-metal-icon.is-gold {
+  stroke: url(#fx-metal-stroke-gold);
+}
+
+.fx-metal-icon-fill {
+  fill: url(#fx-metal-fill);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes fx-metal {
+  to { background-position: 0 0, -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-metal {
+    animation: none;
+  }
+}
  
 /* ---------- Texte justifié ---------- */
  

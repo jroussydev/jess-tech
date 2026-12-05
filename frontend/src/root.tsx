@@ -22,6 +22,16 @@ export function meta() {
   ]
 }
 
+// Icône de l'onglet (favicon) et icônes d'application
+export function links() {
+  return [
+    { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+    { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" },
+    { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+    { rel: "manifest", href: "/site.webmanifest" },
+  ]
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">

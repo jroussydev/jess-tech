@@ -37,6 +37,7 @@ export default function GlobalCTA({ variant }: GlobalCTAProps) {
           <div
             className="
               card-glow
+              surface-dark
               relative
               overflow-hidden
               rounded-3xl
@@ -161,6 +162,8 @@ export default function GlobalCTA({ variant }: GlobalCTAProps) {
                 <span
                   className="
                     btn-cta
+                    fx-metal
+                    is-gold
                     absolute
                     right-18
                     top-0

@@ -83,10 +83,16 @@ export default function ServicesPreview() {
             </div>
             <div className="mt-4 space-y-4 xl:col-start-1 xl:row-start-3 xl:mt-0">
               <p>
-                Je vous présente les différents services que je propose. Mon but : concrétiser vos projets !
+                Je vous présente les différents{" "}
+                <Link to="/services" className="fx-metal">services</Link>{" "}
+                que je propose. Mon but : concrétiser vos projets !
               </p>
               <p>
-                Un nouveau site internet, un bug ou une mise à jour à gérer, une refonte complète ou partielle de votre site : dans tous les cas, je reste à votre disposition et je donne le meilleur de moi-même.
+                Un nouveau{" "}
+                <Link to="/services/creation-site-internet" className="fx-metal">site internet</Link>, un{" "}
+                <Link to="/services/diagnostic-technique" className="fx-metal">bug</Link> ou une{" "}
+                <Link to="/services/maintenance-site-web" className="fx-metal">mise à jour</Link> à gérer, une{" "}
+                <Link to="/services/refonte-site" className="fx-metal">refonte</Link> complète ou partielle de votre site : dans tous les cas, je reste à votre disposition et je donne le meilleur de moi-même.
               </p>
             </div>
           </div>
@@ -184,10 +190,14 @@ export default function ServicesPreview() {
           <div className="section-intro max-w-none xl:contents">
             <div className="space-y-4 xl:col-start-1 xl:row-start-4 xl:mt-4">
               <p>
-                Chaque service est pensé pour rester compréhensible par tous, utile et facile à maintenir dans le temps.
+                Chaque{" "}
+                <Link to="/services" className="fx-metal">service</Link>{" "}
+                est pensé pour rester compréhensible par tous, utile et facile à maintenir dans le temps.
               </p>
               <p>
-                N’hésitez pas à me contacter pour toute question, quelle qu’elle soit.
+                N’hésitez pas à{" "}
+                <Link to="/contact" className="fx-metal is-gold">me contacter</Link>{" "}
+                pour toute question, quelle qu’elle soit.
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3 xl:col-start-1 xl:row-start-6 xl:mt-0">

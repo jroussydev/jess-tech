@@ -1,6 +1,7 @@
 import { Link } from "react-router"
-import Logo from "./Logo";
+import Banniere from "./Banniere";
 import VagueSection from "./decorations/VagueSection";
+import MetalGradients from "./decorations/MetalGradients";
 import { PenTool, Monitor, Wrench, LifeBuoy, BookOpen, Handshake, StarCheck, UserRound, Mail, PhoneCall, MapPinned } from "lucide-react";
 import {
   FaFacebook,
@@ -15,25 +16,17 @@ export default function Footer() {
       {/* Vague du header, à cheval sur le bord haut, collée à droite */}
       <VagueSection cote="droite" position="haut" />
 
+      {/* Dégradés métal (invisibles) utilisés par les icônes */}
+      <MetalGradients />
+
       {/* Bloc principal */}
-      <div className="mx-auto max-w-[1500px] px-4 py-10 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-10 sm:px-10 lg:px-20">
         {/* Colonnes */}
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Bloc Jess Tech */}
           <div>
-            <Link to="/" aria-label="Retour à l'accueil">
-            <div className="flex items-center gap-5">
-              <Logo className="h-20" />
-              <div>
-                <h2 className="font-semibold tracking-[0.04em] font-logo text-slate-100 sm:text-xl">
-                  JESS <span className="text-[#0D5BFF]">TECH</span>
-                </h2>
-                <p className="text-xs text-slate-300">
-                  Développement web & assistante technique
-                </p>
-              </div>
-            </div>
-            </Link>
+            {/* Même identité que dans la barre de navigation (lien vers l'accueil inclus) */}
+            <Banniere variant="footer-compact" />
             <p className="mt-6 max-w-sm leading-7">
               Des solutions web claires, humaines et bien construites.
             </p>
@@ -46,7 +39,7 @@ export default function Footer() {
         title="Google Business"
         className="text-xl text-slate-400 transition duration-200 hover:scale-110 hover:text-blue-500"
       >
-        <FaGoogle />
+        <FaGoogle className="fx-metal-icon-fill" />
       </a>
 
       <a
@@ -57,7 +50,7 @@ export default function Footer() {
         title="LinkedIn"
         className="text-xl text-slate-400 transition duration-200 hover:scale-110 hover:text-blue-500"
       >
-        <FaLinkedin />
+        <FaLinkedin className="fx-metal-icon-fill" />
       </a>
 
       <a
@@ -68,7 +61,7 @@ export default function Footer() {
         title="Facebook"
         className="text-xl text-slate-400 transition duration-200 hover:scale-110 hover:text-blue-500"
       >
-        <FaFacebook />
+        <FaFacebook className="fx-metal-icon-fill" />
       </a>
 
       <a
@@ -79,7 +72,7 @@ export default function Footer() {
         title="GitHub"
         className="text-xl text-slate-400 transition duration-200 hover:scale-110 hover:text-blue-500"
       >
-        <FaGithub />
+        <FaGithub className="fx-metal-icon-fill" />
       </a>
     </div>
           </div>
@@ -89,11 +82,11 @@ export default function Footer() {
             <h3 className="font-bold text-xl text-blue-500">Navigation</h3>
 
             <div className="mt-5 flex flex-col gap-2">
-              <div className="flex gap-2"><BookOpen/><Link to="/">Accueil</Link></div>
-              <div className="flex gap-2"><Handshake /><Link to="/services">Services</Link></div>
-              <div className="flex gap-2"><StarCheck /><Link to="/dans-les-coulisses">Réalisations</Link></div>
-              <div className="flex gap-2"><UserRound /><Link to="/a-propos">À propos</Link></div>
-              <div className="flex gap-2"><Mail /><Link to="/contact">Contact</Link></div>
+              <div className="flex gap-2"><BookOpen className="fx-metal-icon shrink-0" /><Link to="/">Accueil</Link></div>
+              <div className="flex gap-2"><Handshake className="fx-metal-icon shrink-0" /><Link to="/services">Services</Link></div>
+              <div className="flex gap-2"><StarCheck className="fx-metal-icon shrink-0" /><Link to="/dans-les-coulisses">Réalisations</Link></div>
+              <div className="flex gap-2"><UserRound className="fx-metal-icon shrink-0" /><Link to="/a-propos">À propos</Link></div>
+              <div className="flex gap-2"><Mail className="fx-metal-icon is-gold shrink-0" /><Link to="/contact">Contact</Link></div>
             </div>
           </div>
 
@@ -102,10 +95,10 @@ export default function Footer() {
             <h3 className="font-bold text-xl text-blue-500">Services</h3>
 
             <div className="mt-5 flex flex-col gap-2">
-              <div className="flex gap-2"><PenTool/><Link to="/services/creation-site-internet">Sites vitrines</Link></div>
-              <div className="flex gap-2"><Monitor/><span>Refonte de site</span></div>
-              <div className="flex gap-2"><Wrench/><Link to="/services/maintenance-site-web">Maintenance</Link></div>
-              <div className="flex gap-2"><LifeBuoy/><Link to="/services/assistance-technique">Assistance technique</Link></div>
+              <div className="flex gap-2"><PenTool className="fx-metal-icon shrink-0" /><Link to="/services/creation-site-internet">Sites vitrines</Link></div>
+              <div className="flex gap-2"><Monitor className="fx-metal-icon shrink-0" /><span>Refonte de site</span></div>
+              <div className="flex gap-2"><Wrench className="fx-metal-icon shrink-0" /><Link to="/services/maintenance-site-web">Maintenance</Link></div>
+              <div className="flex gap-2"><LifeBuoy className="fx-metal-icon shrink-0" /><Link to="/services/assistance-technique">Assistance technique</Link></div>
             </div>
           </div>
 
@@ -115,17 +108,17 @@ export default function Footer() {
 
             <div className="mt-5 flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <Mail />
+                <Mail className="fx-metal-icon is-gold shrink-0" />
                 <a href="mailto:contact@jesstech.fr">contact@jesstech.fr</a>
               </div>
 
               <div className="flex items-center gap-3">
-                <PhoneCall />
+                <PhoneCall className="fx-metal-icon is-gold shrink-0" />
                 <a href="tel:0767876316">07 67 87 63 16</a>
               </div>
 
               <div className="flex items-center gap-3">
-                <MapPinned />
+                <MapPinned className="fx-metal-icon shrink-0" />
                 <Link to="/localisation">Basée en France</Link>
               </div>
             </div>

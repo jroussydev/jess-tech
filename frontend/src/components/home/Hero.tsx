@@ -72,7 +72,7 @@ export default function Hero() {
               Développeur web freelance{" "}
               <Link
                 to="/localisation"
-                className="font-semibold text-sky-400 transition-colors duration-300 hover:text-sky-300"
+                className="font-semibold fx-metal"
               >
                 basé dans l&apos;Aisne
               </Link>{" "}
@@ -80,7 +80,7 @@ export default function Hero() {
               entreprises dans la{" "}
               <Link
                 to="/services/creation-site-internet"
-                className="font-semibold text-sky-400 transition-colors duration-300 hover:text-sky-300"
+                className="font-semibold fx-metal"
               >
                 création de sites web
               </Link>{" "}

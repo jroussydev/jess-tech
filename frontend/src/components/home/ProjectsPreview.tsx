@@ -21,8 +21,9 @@ export default function ProjectsPreview() {
             </h2>
 
             <p>
-              N'hésitez pas à passer un coup d'oeil sur mes outils internes, expérimentations et développements qui montrent
-              mon travail quotidien de développeuse.
+              N'hésitez pas à passer un coup d'oeil sur mes outils internes, expérimentations et développements qui montrent{" "}
+              <Link to="/dans-les-coulisses" className="fx-metal">mon travail</Link>{" "}
+              quotidien de développeuse.
             </p>
 
             <Link
